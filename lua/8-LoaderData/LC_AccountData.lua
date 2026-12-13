@@ -90,8 +90,9 @@ for i = 1, #SaveTable do
 end
 
 
-local function skipscrap(action, datatable, player) -- skip's craps
+local function skipscrap(action, datatable, player)
 	if not action and not datatable and not player then return end
+	if not SkipBadnikScrap then return end
 	if not G_CoopGametype() then return end
 	if string.lower(action) == "load"
 		if datatable.skipscrap != nil then player.skipscrap = datatable.skipscrap end
@@ -100,8 +101,6 @@ local function skipscrap(action, datatable, player) -- skip's craps
 	end
 end
 
-if SkipBadnikScrap
-	LC.functions.AddAccountData(skipscrap)
-end
+LC.functions.AddAccountData(skipscrap)
 
 return true
