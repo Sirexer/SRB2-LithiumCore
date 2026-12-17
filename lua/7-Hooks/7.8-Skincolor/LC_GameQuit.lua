@@ -36,7 +36,11 @@ local hooktable = {
 		local cv_color = CV_FindVar("color")
 		
 		if cv_color then
-			CV_StealthSet(cv_color, SKINCOLOR_BLUE)
+			local cur_sc = skincolors[cv_color.value]
+			if (cv_color.value >= SKINCOLOR_LCSEND00 and cv_color.value <= SKINCOLOR_LCSEND32)
+			or not cur_sc or cur_sc.accessible == false then
+				CV_StealthSet(cv_color, skincolors[SKINCOLOR_BLUE].name)
+			end
 		end
 		
 		LC.localdata.sendcolor = false

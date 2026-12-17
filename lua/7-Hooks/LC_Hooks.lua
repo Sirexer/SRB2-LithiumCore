@@ -463,6 +463,17 @@ LC.replaced_functions.addHook("NetVars", function(n)
 			accessible = server_sc.accessible
 		}
 	end
+	if not isserver then
+		LC.localdata.sendcolor = false
+		local cv_color = CV_FindVar("color")
+		if cv_color then
+			local cur_sc = skincolors[cv_color.value]
+			if (cv_color.value >= SKINCOLOR_LCSEND00 and cv_color.value <= SKINCOLOR_LCSEND32)
+			and (not cur_sc or cur_sc.accessible == false) then
+				CV_StealthSet(cv_color, skincolors[SKINCOLOR_BLUE].name)
+			end
+		end
+	end
 	Update_OStime()
 	LC.serverdata.ostime = n($)
 	-- Due to the peculiarities of the metatable,
