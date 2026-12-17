@@ -181,7 +181,7 @@ local iterates = {
         return function()
             i = i + 1
             local name = LC.serverdata.groups.num[i]
-            local group = groups and groups[name] or nil
+            local group = LC_groups and LC_groups[name] or nil
             return group
         end
     end,
@@ -190,7 +190,7 @@ local iterates = {
         return function()
             i = i + 1
             local emote
-            if LC.serverdata.emotes[i] then emote = emotes and emotes[i] or nil end
+            if LC.serverdata.emotes[i] then emote = LC_emotes and LC_emotes[i] or nil end
             return emote
         end
     end,
@@ -343,7 +343,7 @@ local addToMetaTable = {
             i = i + 1
         end
         LC.serverdata.groups.list[name] = new_group
-        table.insert(LC.serverdata.groups.num, new_group.displayname)
+        table.insert(LC.serverdata.groups.num, name)
         return #LC.serverdata.groups.num
     end,
     ["LC_skincolors"] = function(t)
@@ -421,7 +421,7 @@ local addToMetaTable = {
 
 local removeFromMetaTable = {
     ["LC_groups"] = function(group)
-        if not groups or not groups[group] then error("This group does not exist.") end
+        if not LC_groups or not LC_groups[group] then error("This group does not exist.") end
         
         local name, index
         if type(group) == "number" then
@@ -434,7 +434,7 @@ local removeFromMetaTable = {
             end
         end
         
-        for _, v in ipairs(LC.serverdata.groups.sets) do
+        for _, v in pairs(LC.serverdata.groups.sets) do
             if v == name then
                 error("This group cannot be deleted, as it is a special group.")
             end
@@ -564,10 +564,10 @@ LC.SetMetaTable = function(t)
                     local max = #LC.serverdata.groups.num
                     if k >= 1 and k <= max then
                         local name = LC.serverdata.groups.num[k]
-                        local group = groups and groups[name] or nil
+                        local group = LC_groups and LC_groups[name] or nil
                         return group
                     else
-                        error("groups[] index " .. k .. " out of range (1 - " .. max .. ")")
+                        error("LC_groups[] index " .. k .. " out of range (1 - " .. max .. ")")
                     end
                 end
             end
@@ -578,7 +578,7 @@ LC.SetMetaTable = function(t)
                 elseif type(k) == "number" then
                     local max = #LC.serverdata.emotes
                     if k < 1 or k > max then
-                        error("emotes[] index " .. k .. " out of range (1 - " .. max .. ")")
+                        error("LC_emotes[] index " .. k .. " out of range (1 - " .. max .. ")")
                     end
                 end
             end
@@ -647,7 +647,7 @@ LC.SetMetaTable = function(t)
                 end
             end
 
-            if t == LC.serverdata.swearwords then
+            if t == LC.localdata.swearwords then
                 if k == "iterate" then
                     return iterates["LC_swearwords"]
                 elseif k == "__add" then
@@ -657,7 +657,7 @@ LC.SetMetaTable = function(t)
                 elseif k == "__save" then
                     return saveMetaData["LC_swearwords"]
                 elseif type(k) == "number" then
-                    local max = #LC.serverdata.swearwords
+                    local max = #LC.localdata.swearwords
                     if k < 1 or k > max then
                         error("LC_swearwords[] index " .. k .. " out of range (1 - " .. max .. ")")
                     end
@@ -721,7 +721,7 @@ LC.SetMetaTable = function(t)
             end
 
             if t == LC.serverdata.groups.list then
-                if groups and groups[key] then
+                if LC_groups and LC_groups[key] then
                     local access, err = op.table(value)
                     if access == false then error(err) end
                     if type(key) == "number" then key = LC.serverdata.groups.num[key] end
@@ -733,7 +733,7 @@ LC.SetMetaTable = function(t)
                     
                     LC.serverdata.groups.list[key] = LC.functions.mergeTables(LC.serverdata.groups.list[key], new_table)
                 else
-                    error("groups[] index out of range")
+                    error("LC_groups[] index out of range")
                 end
                 return
             end
@@ -750,7 +750,7 @@ LC.SetMetaTable = function(t)
             end
 
             if t == LC.serverdata.emotes then
-                if emotes and emotes[key] then
+                if LC_emotes and LC_emotes[key] then
                     local access, err = op.table(value)
                     if access == false then error(err) end
                     
@@ -761,7 +761,7 @@ LC.SetMetaTable = function(t)
                     
                     LC.serverdata.emotes[key] = LC.functions.mergeTables(LC.serverdata.emotes[key], new_table)
                 else
-                    error("emotes[] index out of range")
+                    error("LC_emotes[] index out of range")
                 end
                 return
             end
@@ -859,9 +859,9 @@ LC.SetMetaTable = function(t)
         end,
 
         __len = function(tbl)
-            if tbl == groups then
+            if tbl == LC_groups then
                 return #LC.serverdata.groups.num
-            elseif tbl == emotes then
+            elseif tbl == LC_emotes then
                 return #LC.serverdata.emotes
             elseif tbl == LC_skincolors then
                 return #LC.localdata.skincolors.slots
@@ -877,9 +877,9 @@ LC.SetMetaTable = function(t)
                 return #LC.localdata.csay
             end
             
-            if groups then
-                for i = 1, #groups do
-                    if tostring(getmetatable(tbl)) == tostring(getmetatable(groups[i])) then
+            if LC_groups then
+                for i = 1, #LC_groups do
+                    if tostring(getmetatable(tbl)) == tostring(getmetatable(LC_groups[i])) then
                         return i
                     end
                 end

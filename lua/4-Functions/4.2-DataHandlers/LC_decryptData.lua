@@ -19,7 +19,7 @@ function LC.functions.decryptData(sender, receiver, data)
 	local str = json.encode(data)
 		
 	local blob = str
-	blob = elcipher(blob, LC.masterKeys[#player])
+	blob = elcipher(blob, LC.masterKeys[#receiver])
 		
 	local b64 = base64.encode(blob)
 		

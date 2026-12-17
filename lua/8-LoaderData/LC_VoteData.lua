@@ -241,7 +241,7 @@ local votes_type = {
 				end
 			end
 			
-			if not t[1] == nil then
+			if t[1] == nil then
 				return false, "<pname/node> [reason] [date] - ban a player on the server"
 			end
 			
@@ -331,7 +331,7 @@ local votes_type = {
 				end
 			end
 			
-			if not t[1] == nil then
+			if t[1] == nil then
 				return false, "<pname/node> <seconds> [reason] - start voting to mute a player's chat"
 			end
 			

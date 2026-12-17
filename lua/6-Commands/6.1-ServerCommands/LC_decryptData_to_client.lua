@@ -68,8 +68,10 @@ local func_data = {
 					end
 				end
 				if consoleplayer == client then
-					LC.localdata.twofa_enabled = false 
-					LC.menu.player_state.lognotice = "\x83"..LC.functions.getStringLanguage("LC_MENU_2FA_DEACTIVATED")
+					LC.localdata.twofa_enabled = false
+					if LC.menu.player_state then
+						LC.menu.player_state.lognotice = "\x83"..LC.functions.getStringLanguage("LC_MENU_2FA_DEACTIVATED")
+					end
 				end
 				CONS_Printf(client, "Two-factor authentication disabled.")
 			elseif arg1 == false then

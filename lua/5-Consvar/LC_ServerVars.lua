@@ -62,7 +62,7 @@ LC.consvars["LC_afkinvincible"] = CV_RegisterVar({
 
 -- A player will not be able to take damage if he finishes
 LC.consvars["LC_finishedinvincible"] = CV_RegisterVar({
-	name = "LC_fininshedinvincible",
+	name = "LC_finishedinvincible",
 	defaultvalue = 1,
 	flags = CV_NETVAR|CV_SAVE,
 	PossibleValue = CV_OnOff}
