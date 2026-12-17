@@ -6,19 +6,21 @@ local hooktable = {
 	toggle = true,
 	TimeMicros = 0,
 	func = function()
-		for player in players.iterate do
-			if G_IsSpecialStage(gamemap) then return end
-			if (player.spectator) then return end
-			if player.saveshield
-				player.powers[pw_shield] = player.saveshield
-				P_SpawnShieldOrb(player)
-			end
-			if player.delaychange
-				player.delaychange = nil
-			end
-			if player.returnscore
-				if player.score == 0
-					player.score = player.returnscore
+		if not G_IsSpecialStage(gamemap) then
+			for player in players.iterate do
+				if not player or not player.valid then continue end
+				if player.spectator then continue end
+				if player.saveshield
+					player.powers[pw_shield] = player.saveshield
+					P_SpawnShieldOrb(player)
+				end
+				if player.delaychange
+					player.delaychange = nil
+				end
+				if player.returnscore
+					if player.score == 0
+						player.score = player.returnscore
+					end
 				end
 			end
 		end

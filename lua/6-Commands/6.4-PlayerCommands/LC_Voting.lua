@@ -11,7 +11,7 @@ COM_AddCommand("LC_voting", function(player, vote_type, ...)
 		return
 	end
 	
-	if LC.serverdata.vote_cd and not IsPlayerAdmin(player) and server ~= consoleplayer then
+	if LC.serverdata.vote_cd and LC.serverdata.vote_cd > 0 and not IsPlayerAdmin(player) and server ~= player then
 		CONS_Printf(player, "Wait another "..((LC.serverdata.vote_cd/TICRATE) + 1).." seconds to start voting.")
 		return
 	end

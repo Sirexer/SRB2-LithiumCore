@@ -91,7 +91,7 @@ LC.functions.SaveLoadOtherStuff = function(stuff, player, sl)
 		end
 		-- Player completed the level
 		if stuff.fineshed
-			player.pflags = $ + PF_FINISHED
+			player.pflags = $ | PF_FINISHED
 		end
 		-- Player's time when he completed the level
 		if stuff.completiontime
@@ -107,9 +107,11 @@ LC.functions.SaveLoadOtherStuff = function(stuff, player, sl)
 				player.starposttime = stuff.starposttime
 				player.starpostangle = stuff.starpostangle
 				player.starpostscale = stuff.starpostscale
-				P_SetOrigin(player.mo, player.starpostx*FRACUNIT, player.starposty*FRACUNIT, player.starpostz*FRACUNIT)
-				player.mo.angle = player.starpostangle
-				player.mo.scale = player.starpostscale
+				if player.mo and player.mo.valid then
+					P_SetOrigin(player.mo, player.starpostx*FRACUNIT, player.starposty*FRACUNIT, player.starpostz*FRACUNIT)
+					player.mo.angle = player.starpostangle
+					player.mo.scale = player.starpostscale
+				end
 			end
 		end
 		-- Score

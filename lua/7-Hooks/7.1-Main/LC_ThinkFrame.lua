@@ -177,7 +177,7 @@ local hooktable = {
 
 		processCoopExit()
 
-		if G_IsSpecialStage(gamemap) and LC.functions.playerontheserver == 0 and leveltime > 0 then
+		if G_IsSpecialStage(gamemap) and LC.functions.playerontheserver() == 0 and leveltime > 0 then
 			print("Skip the Special Stage because there are no players.")
 			G_ExitLevel()
 		end
@@ -190,7 +190,9 @@ local hooktable = {
 			end
 		end
 
-		processCommandQueue(LC.localdata.ComInsert, consoleplayer)
+		if LC.localdata.ComInsert then
+			processCommandQueue(LC.localdata.ComInsert, consoleplayer)
+		end
 
 		if leveltime > 1 then
 			if LC.serverdata.loadstate then

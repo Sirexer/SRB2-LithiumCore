@@ -8,6 +8,7 @@ local elcipher = elcipher
 local hmac_sha1 = sha1.hmac_sha1
 
 local totd_waiting = {}
+local pending_logins = {}
 
 LC.functions.SaveLoadNameStuff = function(node, username, password, sl, c_otp)
 	if isserver != true then return end
@@ -61,10 +62,13 @@ LC.functions.SaveLoadNameStuff = function(node, username, password, sl, c_otp)
 			
 				if ps_password == e_pass
 				and verify == true
-					if check_user == nil
+					local uname_lower = string.lower(username)
+					local pending = pending_logins[uname_lower]
+					local is_pending = pending and pending.expire > os.time() and pending.node ~= node and players[pending.node] and players[pending.node].valid
+					if check_user == nil and not is_pending
 						local twofa = "0"
 						if ps_secret then twofa = "1" end
-						playerstuff.stuffname = username
+						pending_logins[uname_lower] = {node = node, expire = os.time() + 2}
 						totd_waiting[tostring(node)] = nil
 						COM_BufInsertText(server, "setusername "..node.." \""..username.."\" 0 "..en_pass.." "..twofa)
 					else
@@ -151,8 +155,11 @@ LC.functions.SaveLoadNameStuff = function(node, username, password, sl, c_otp)
 				file_playerstate:write(data)
 				file_playerstate:close()
 				local file_check = io.openlocal(path, "r")
-				local datacheck = file_check:read("*a")
-				if datacheck == "" then print("FILE IS EMPTY!") end
+				if file_check then
+					local datacheck = file_check:read("*a")
+					file_check:close()
+					if datacheck == "" then print("FILE IS EMPTY!") end
+				end
 			end
 		end
 	end

@@ -10,10 +10,11 @@ local hooktable = {
 	TimeMicros = 0,
 	func = function(playernum)
 	
-		local g_rng = P_RandomFixed()
+		LC.serverdata.join_nonce = (LC.serverdata.join_nonce or 0) + 1
 		if isserver or
-		consoleplayer and playernum == #consoleplayer
-			RNG.RandomSeed(g_rng)
+		(consoleplayer and consoleplayer.valid and playernum == #consoleplayer)
+			local seed_str = tostring(LC.serverdata.id or "")..":"..tostring(LC.serverdata.join_nonce)..":"..tostring(LC.serverdata.servertime or 0)..":"..tostring(leveltime)..":"..tostring(gamemap)..":"..tostring(playernum)
+			RNG.RandomSeed(RNG.seedFromString(seed_str))
 			local get_key = LC.functions.GetRandomPassword("ALL", 16)
 			get_key = sha1(get_key)
 			LC.masterKeys[playernum] = get_key
@@ -31,7 +32,7 @@ local hooktable = {
 		if isserver
 			LC.functions.SaveBanlist()
 		end
-		if not isserver
+		if not isserver and consoleplayer and consoleplayer.valid
 			if consoleplayer.LC_id != true
 				COM_BufInsertText(consoleplayer, "@LC_send_id "..LC.localdata.id)
 			end

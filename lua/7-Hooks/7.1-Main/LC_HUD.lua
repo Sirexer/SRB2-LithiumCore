@@ -43,7 +43,9 @@ local ban_hud = {
 			end
 			
 			v.drawString(160, 72, "Unban date: "..unban, V_ALLOWLOWERCASE, "center")
-			v.drawString(160, 80, LC.functions.convertTimestamp("<t:"..b.unban..":R>", b.servertime), V_ALLOWLOWERCASE, "center")
+			if b.unban then
+				v.drawString(160, 80, LC.functions.convertTimestamp("<t:"..b.unban..":R>", b.servertime), V_ALLOWLOWERCASE, "center")
+			end
 			v.drawString(160, 96, "Reason:", V_ALLOWLOWERCASE, "center")
 			
 			local reason = b.reason

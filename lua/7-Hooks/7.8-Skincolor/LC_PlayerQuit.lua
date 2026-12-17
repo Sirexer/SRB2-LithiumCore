@@ -12,16 +12,25 @@ local hooktable = {
 		if node:len() == 1
 			node = "0"..node
 		end
+		local slot_color = _G["SKINCOLOR_LCSEND"..node]
 		for p in players.iterate do
-			local rcs = skincolors[P_RandomRange(SKINCOLOR_WHITE, SKINCOLOR_ROSY)]
-			if p.realmo and p.realmo.valid then rcs = skincolors[skins[p.realmo.skin].prefcolor] end
-			if p.skincolor == skincolors[ _G["SKINCOLOR_LCSEND"..node] ]
-				p.skincolor = R_GetColorByName(rcs.name)
+			local prefcolor = SKINCOLOR_BLUE
+			if p.realmo and p.realmo.valid and skins[p.realmo.skin] then
+				prefcolor = skins[p.realmo.skin].prefcolor
+			elseif skins[p.skin] then
+				prefcolor = skins[p.skin].prefcolor
 			end
-			if p.realmo and p.realmo.valid and p.realmo.color == _G["SKINCOLOR_LCSEND"..node]
-				p.realmo.color = R_GetColorByName(rcs.name)
+			local rcs = skincolors[prefcolor] or skincolors[SKINCOLOR_BLUE]
+			local changed = false
+			if p.skincolor == slot_color
+				p.skincolor = prefcolor
+				changed = true
 			end
-			if player == consoleplayer then CV_StealthSet(cv_color, rcs.name) end
+			if p.realmo and p.realmo.valid and p.realmo.color == slot_color
+				p.realmo.color = prefcolor
+				changed = true
+			end
+			if changed and p == consoleplayer then CV_StealthSet(cv_color, rcs.name) end
 		end
 		skincolors[_G["SKINCOLOR_LCSEND"..node]] = {
 		name = "SKINCOLOR_LCSEND"..node,

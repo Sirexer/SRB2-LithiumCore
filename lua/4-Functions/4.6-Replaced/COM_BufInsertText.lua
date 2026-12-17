@@ -227,4 +227,11 @@ COM_AddCommand("CMD_THINKER", function(player, arg)
 	LC.localdata.cmd_buffer = cmd_length
 end)
 
+LC.replaced_functions.addHook("GameQuit", function()
+	cmd_buffer = {}
+	cmd_length = 0
+	last_tick = 0
+	cmd_tick_enabled = false
+end)
+
 return true -- End Of File
