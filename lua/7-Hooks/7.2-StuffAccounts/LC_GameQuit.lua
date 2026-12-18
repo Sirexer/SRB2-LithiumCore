@@ -8,7 +8,7 @@ local hooktable = {
 	toggle = true,
 	TimeMicros = 0,
 	func = function(quitting)
-		if isserver == true
+		if isserver == true and multiplayer == true
 			print("The server is closing, saving accounts...")
 			for k, v in pairs(LC.accounts.loaded) do
 				if LC.accounts.loaded[k]

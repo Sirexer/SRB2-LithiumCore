@@ -32,7 +32,7 @@ local function updatePlayerStats(player)
 	end
 	player.LC_kills = player.LC_kills or 0
 	player.LC_deaths = player.LC_deaths or 0
-	if isserver and player ~= server and player.quittime > TICRATE*2 and player.jointime < TICRATE*10 then
+	if isserver and multiplayer and netgame and player ~= server and player.quittime > TICRATE*2 and player.jointime < TICRATE*10 then
 		COM_BufInsertText(server, "kick "..#player)
 	end
 end
@@ -154,7 +154,7 @@ local hooktable = {
 	toggle = true,
 	TimeMicros = 0,
 	func = function()
-		if isserver and CV_SERVERNAME.string ~= LC.consvars["LC_servername"].string then
+		if isserver and multiplayer and netgame and CV_SERVERNAME.string ~= LC.consvars["LC_servername"].string then
 			CV_Set(CV_SERVERNAME, LC.consvars["LC_servername"].string)
 		end
 

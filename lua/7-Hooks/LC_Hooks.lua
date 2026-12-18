@@ -14,7 +14,8 @@ local str_tps = "35"
 
 addHook("ThinkFrame", function()
 
-	if not isserver then return end
+	if not isserver or not multiplayer or not netgame or gamestate ~= GS_LEVEL then return end
+	if not server or not server.valid then return end
     local now = getTimeMicros()
     
     if last_time == 0 then
@@ -206,6 +207,9 @@ end)
 
 -- Hook replacement for GameQuit event
 LC.replaced_functions.addHook("GameQuit", function(quitting)
+	last_time = 0
+	tick_count = 0
+	samples = {}
 	for h = 1, #LC.Hooks["GameQuit"] do
 		local toggle = LC.serverdata.HooksToggle[LC.Hooks["GameQuit"][h].name]
 		if toggle == true

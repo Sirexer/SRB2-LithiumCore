@@ -12,7 +12,7 @@ local hooktable = {
 		
 		local key = player.stuffname or player.name..".unreg"
 		LC.functions.SaveLoadOtherStuff(LC.accounts.OtherStuff[key], player, "save")
-		if isserver == true
+		if isserver == true and multiplayer == true
 			if player.stuffname != nil
 				LC.functions.SaveLoadNameStuff(#player, 0, "save")
 			end

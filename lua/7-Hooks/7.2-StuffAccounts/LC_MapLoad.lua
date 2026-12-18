@@ -25,7 +25,7 @@ local hooktable = {
 			end
 		end
 		LC.accounts.OtherStuff = {}
-		if isserver == true
+		if isserver == true and multiplayer == true
 			for k, v in pairs(LC.accounts.loaded) do
 				if LC.accounts.loaded[k]
 					local path = LC.accounts.accountsfolder..k..".sav2"

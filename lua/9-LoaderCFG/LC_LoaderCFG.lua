@@ -82,7 +82,7 @@ addHook("PreThinkFrame", do
 	end
 	-- Saving and Loading ServerCvars
 	-- This will work locally for the server only
-	if not isserver then return end
+	if not isserver or close_game ~= false then return end
 	if modmessage == true
 		print(
 ".........................:;%SS@@@@@@SSSSS#%**:::,.........................",
