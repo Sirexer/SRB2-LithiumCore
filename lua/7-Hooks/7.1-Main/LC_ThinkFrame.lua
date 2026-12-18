@@ -32,7 +32,7 @@ local function updatePlayerStats(player)
 	end
 	player.LC_kills = player.LC_kills or 0
 	player.LC_deaths = player.LC_deaths or 0
-	if player.quittime > TICRATE*2 and player.jointime < TICRATE*10 then
+	if isserver and player ~= server and player.quittime > TICRATE*2 and player.jointime < TICRATE*10 then
 		COM_BufInsertText(server, "kick "..#player)
 	end
 end

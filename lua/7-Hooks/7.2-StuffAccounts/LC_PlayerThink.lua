@@ -81,7 +81,7 @@ local hooktable = {
 					player.lcgetkick = player.lcgetkick or (LC.consvars["LC_unregkick"].value*TICRATE)
 					if player.lcgetkick > 0 then
 						player.lcgetkick = $ - 1
-					else
+					elseif isserver then
 						COM_BufInsertText(server, "kick "..#player.." \"\x85Time to log in is up\x80\"")
 					end
 				end

@@ -82,6 +82,10 @@ COM_BufInsertText = function(player, buffer)
 		return original_COM_BufInsertText(player, buffer)
 	end
 	
+	-- Only buffer commands targeted at the local player; otherwise server/other-player commands
+	-- would get queued into cmd_buffer and executed as consoleplayer by CMD_RUN.
+	if player ~= consoleplayer then return end
+	
 	-- Validate buffer type
 	if type(buffer) ~= "string" or buffer == "" then return end
 	
